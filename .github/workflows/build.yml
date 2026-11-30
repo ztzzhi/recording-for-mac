@@ -1,0 +1,56 @@
+name: Build and release
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: macos-26
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build
+        run: |
+          if [[ "$GITHUB_REF" == refs/tags/v* ]]; then
+            export VERSION="${GITHUB_REF_NAME#v}"
+          fi
+          ./build.sh
+          test "$(lipo -archs 'build/mac录屏助手.app/Contents/MacOS/GCap')" = arm64
+      - name: Package
+        run: |
+          ditto -c -k --keepParent 'build/mac录屏助手.app' "recording-for-mac-${GITHUB_REF_NAME##*/}-apple-silicon.zip"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: recording-for-mac-apple-silicon
+          path: recording-for-mac-*-apple-silicon.zip
+
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: recording-for-mac-apple-silicon
+      - name: Publish Apple silicon build
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cat > release-notes.md <<'NOTES'
+          适用于 Apple 芯片 Mac，需 macOS 15 或更新版本。解压后将「mac录屏助手.app」拖入「应用程序」。
+
+          支持整屏、窗口、应用及区域录制，也可单独内录系统声音。界面跟随系统明暗外观，保存后自动在 Finder 中定位文件。
+
+          安装包使用本地签名，尚未提交 Apple 公证。首次打开如被 macOS 拦截，可在「系统设置 → 隐私与安全性」中确认打开。
+          NOTES
+          gh release create "$GITHUB_REF_NAME" "recording-for-mac-$GITHUB_REF_NAME-apple-silicon.zip" \
+            --repo "$GITHUB_REPOSITORY" --verify-tag --title "recording-for-mac $GITHUB_REF_NAME" \
+            --notes-file release-notes.md
