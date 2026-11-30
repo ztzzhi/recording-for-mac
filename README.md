@@ -17,6 +17,16 @@
 </p>
 
 <p align="center">
+  <a href="https://github.com/ztzzhi/recording-for-mac/releases/latest/download/recording-for-mac-arm64.dmg">
+    <img alt="直接下载 macOS 安装包 (.dmg)" src="https://img.shields.io/badge/%E7%9B%B4%E6%8E%A5%E4%B8%8B%E8%BD%BD%20macOS%20%E5%AE%89%E8%A3%85%E5%8C%85%20(.dmg)-arm64-5747D9?style=for-the-badge&amp;logo=apple&amp;logoColor=white" />
+  </a>
+  &nbsp;
+  <a href="https://github.com/ztzzhi/recording-for-mac/releases/latest">
+    <img alt="查看 Release 与历史版本" src="https://img.shields.io/badge/%E6%9F%A5%E7%9C%8B%E6%89%80%E6%9C%89%E7%89%88%E6%9C%AC-Releases-374151?style=for-the-badge&amp;logo=github&amp;logoColor=white" />
+  </a>
+</p>
+
+<p align="center">
   <img src="assets/preview-hero.png" alt="mac录屏助手浅色主窗口，显示区域录制、声音和计时设置" width="100%" />
 </p>
 
@@ -48,9 +58,11 @@
 
 > 系统要求为 Apple 芯片 Mac，运行 macOS 15 或更新版本。
 
-### 方式一：下载 Release 安装包（推荐）
+### 方式一：直接下载安装包（推荐）
 
-打开 [v1.0.0 Release](https://github.com/ztzzhi/recording-for-mac/releases/tag/v1.0.0)，下载 **recording-for-mac-v1.0.0-apple-silicon.zip**。解压后，把「mac录屏助手.app」拖入「应用程序」，然后打开。
+点击直接下载最新安装包：[recording-for-mac-arm64.dmg](https://github.com/ztzzhi/recording-for-mac/releases/latest/download/recording-for-mac-arm64.dmg)（也可在 [Releases 页面](https://github.com/ztzzhi/recording-for-mac/releases/latest) 查看历史版本）。
+
+双击打开 `.dmg` 后，把「mac录屏助手.app」拖入「Applications（应用程序）」文件夹，然后打开。
 
 ### 方式二：终端构建或下载源码 ZIP
 
